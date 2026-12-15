@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nerea Ruiz is a Barcelona-based jewellery artist working across metal, stone setting and glass.">
+  <meta name="theme-color" content="#1d120e">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nerea Ruiz — Jewellery Artist</title>
+  <link rel="icon" href="favicon.png">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap");
+
+    /* ==========================================================
+       Design tokens
+       ========================================================== */
+    :root {
+      /* colors */
+      --color-brown: #462e24;
+      --color-blue: #a4bcd4;
+      --color-wine: #490b0c;
+      --color-ink: #1d120e;
+      --color-berry: #641e2b;
+      --color-olive: #77733d;
+      --color-paper: #f1ece4;
+      --color-ink-30: rgb(29 18 14 / 30%);
+      --color-ink-32: rgb(29 18 14 / 32%);
+      --color-ink-35: rgb(29 18 14 / 35%);
+      --color-ink-58: rgb(29 18 14 / 58%);
+      --color-ink-65: rgb(29 18 14 / 65%);
+      --color-ink-68: rgb(29 18 14 / 68%);
+      --color-paper-28: rgb(241 236 228 / 28%);
+      --color-paper-30: rgb(241 236 228 / 30%);
+      --color-paper-35: rgb(241 236 228 / 35%);
+      --color-paper-62: rgb(241 236 228 / 62%);
+      --color-paper-70: rgb(241 236 228 / 70%);
+
+      /* typography */
+      --font-serif: "Cormorant Garamond", serif;
+      --font-sans: "Manrope", sans-serif;
+      --fs-7: 7px;
+      --fs-8: 8px;
+      --fs-10: 10px;
+      --fs-11: 11px;
+      --fs-12: 12px;
+      --fs-17: 17px;
+      --fs-18: 18px;
+      --fs-20: 20px;
+
+      /* spacing */
+      --space-gutter: 7.5vw;
+      --space-header-x: 4.5vw;
+      --space-mobile-x: 24px;
+      --header-height: 92px;
+      --header-height-compact: 72px;
+    }
+
+    /* ==========================================================
+       Reset
+       ========================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0 solid;
+      border-color: currentColor;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-size: inherit;
+      font-weight: 400;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: inherit;
+    }
+
+    img, svg {
+      display: block;
+      vertical-align: middle;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    button {
+      background-color: transparent;
+      border-radius: 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+    }
+
+    button:not(:disabled) {
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: var(--color-blue);
+      color: var(--color-ink);
+    }
+
+    :where(a, button):focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==========================================================
+       Shared elements
+       ========================================================== */
+    .eyebrow {
+      font-size: var(--fs-10);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .arrow {
+      fill: none;
+      height: 18px;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.4;
+      transition: transform 200ms ease;
+      width: 18px;
+    }
+
+    a:hover .arrow,
+    button:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .text-link {
+      align-items: center;
+      border-bottom: 1px solid var(--color-paper-35);
+      display: inline-flex;
+      font-size: var(--fs-10);
+      font-weight: 600;
+      gap: 28px;
+      letter-spacing: 0.14em;
+      padding-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .circle-link {
+      align-items: center;
+      border: 1px solid var(--color-ink-35);
+      border-radius: 50%;
+      display: flex;
+      height: 52px;
+      justify-content: center;
+      margin-top: 45px;
+      transition: background 200ms ease, color 200ms ease;
+      width: 52px;
+    }
+
+    .circle-link:hover {
+      background: var(--color-ink);
+      color: var(--color-paper);
+    }
+
+    .circle-link .arrow--diagonal {
+      transform: rotate(-45deg);
+    }
+
+    .circle-link:hover .arrow--diagonal {
+      transform: rotate(-45deg) translateX(3px);
+    }
+
+    .section-heading {
+      display: grid;
+      gap: 9vw;
+      grid-template-columns: 120px 1fr;
+      margin-bottom: 100px;
+    }
+
+    .section-heading__title {
+      font-size: clamp(52px, 7.2vw, 102px);
+      letter-spacing: -0.045em;
+      line-height: 0.9;
+    }
+
+    .section-heading__accent {
+      color: var(--color-berry);
+      font-weight: 400;
+    }
+
+    .section-heading--light .section-heading__accent {
+      color: var(--color-blue);
+    }
+
+    /* ==========================================================
+       Header / navigation
+       ========================================================== */
+    .header {
+      align-items: center;
+      color: var(--color-paper);
+      display: flex;
+      height: var(--header-height);
+      justify-content: space-between;
+      left: 0;
+      padding: 0 var(--space-header-x);
+      position: fixed;
+      right: 0;
+      top: 0;
+      transition: height 300ms ease;
+      z-index: 50;
+    }
+
+    .header::before {
+      background: transparent;
+      content: "";
+      inset: 0;
+      position: absolute;
+      transition: background 300ms ease;
+      z-index: -1;
+    }
+
+    .header--scrolled {
+      height: var(--header-height-compact);
+    }
+
+    .header--scrolled::before {
+      backdrop-filter: blur(14px);
+      background: rgb(29 18 14 / 88%);
+    }
+
+    .header__wordmark {
+      display: flex;
+      flex-direction: column;
+      font-size: var(--fs-10);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      line-height: 1.35;
+    }
+
+    .header__nav {
+      display: flex;
+      gap: 2.8rem;
+    }
+
+    .header__link {
+      font-size: var(--fs-11);
+      letter-spacing: 0.16em;
+      position: relative;
+      text-transform: uppercase;
+    }
+
+    .header__link::after {
+      background: currentColor;
+      bottom: -7px;
+      content: "";
+      height: 1px;
+      left: 0;
+      position: absolute;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 250ms ease;
+      width: 100%;
+    }
+
+    .header__link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header__toggle {
+      display: none;
+    }
+
+    /* ==========================================================
+       Hero
+       ========================================================== */
+    .hero {
+      background: var(--color-ink);
+      color: var(--color-paper);
+      display: grid;
+      grid-template-columns: 52% 48%;
+      min-height: 100svh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero__copy {
+      align-self: center;
+      padding: 130px 2vw 100px var(--space-gutter);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero__title {
+      font-size: clamp(70px, 9.7vw, 148px);
+      letter-spacing: -0.055em;
+      line-height: 0.74;
+      margin: 10vh 0 8vh;
+      white-space: nowrap;
+    }
+
+    .hero__accent {
+      color: var(--color-blue);
+      font-weight: 400;
+    }
+
+    .hero__intro {
+      align-items: flex-end;
+      display: flex;
+      gap: 5vw;
+    }
+
+    .hero__lead {
+      color: var(--color-paper-70);
+      font-family: var(--font-serif);
+      font-size: var(--fs-20);
+      line-height: 1.35;
+      max-width: 320px;
+    }
+
+    .hero__visual {
+      min-height: 100svh;
+      position: relative;
+    }
+
+    .hero__frame {
+      bottom: 7vh;
+      left: 7%;
+      position: absolute;
+      right: 11%;
+      top: 9vh;
+      z-index: 1;
+    }
+
+    .hero__frame::before {
+      border: 1px solid rgb(164 188 212 / 55%);
+      bottom: -16px;
+      content: "";
+      left: 16px;
+      position: absolute;
+      right: -16px;
+      top: 16px;
+      z-index: -1;
+    }
+
+    .hero__image {
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .hero__tag {
+      background: var(--color-paper);
+      bottom: 18px;
+      color: var(--color-ink);
+      font-size: var(--fs-8);
+      left: 18px;
+      letter-spacing: 0.18em;
+      padding: 8px 10px;
+      position: absolute;
+    }
+
+    .hero__note {
+      bottom: 8vh;
+      font-size: var(--fs-8);
+      letter-spacing: 0.22em;
+      position: absolute;
+      right: 3%;
+      transform: rotate(-90deg) translateX(100%);
+      transform-origin: right bottom;
+      z-index: 2;
+    }
+
+    .hero__disc {
+      background: var(--color-berry);
+      border-radius: 50%;
+      height: 260px;
+      left: -7%;
+      opacity: 0.75;
+      position: absolute;
+      top: 4%;
+      width: 260px;
+    }
+
+    .hero__cue {
+      align-items: center;
+      bottom: 5vh;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      left: 2.2vw;
+      position: absolute;
+      z-index: 3;
+    }
+
+    .hero__cue-label {
+      font-size: var(--fs-7);
+      letter-spacing: 0.2em;
+      transform: rotate(-90deg);
+    }
+
+    .hero__cue-line {
+      background: var(--color-paper);
+      display: block;
+      height: 42px;
+      margin-top: 10px;
+      opacity: 0.5;
+      width: 1px;
+    }
+
+    /* ==========================================================
+       Selected work
+       ========================================================== */
+    .work {
+      padding: 145px var(--space-gutter) 120px;
+    }
+
+    .work__list {
+      border-top: 1px solid var(--color-ink-30);
+    }
+
+    .project {
+      border-bottom: 1px solid var(--color-ink-30);
+      display: grid;
+      gap: 2vw;
+      grid-template-columns: 18% 42% 1fr;
+      min-height: 540px;
+      padding: 42px 0;
+    }
+
+    .project__meta {
+      display: flex;
+      flex-direction: column;
+      font-size: var(--fs-8);
+      gap: 8px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .project__number {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      letter-spacing: 0;
+      margin-bottom: auto;
+    }
+
+    .project__art {
+      background: var(--color-blue);
+      min-height: 450px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project--wine .project__art {
+      background: var(--color-wine);
+    }
+
+    .project--olive .project__art {
+      background: var(--color-olive);
+    }
+
+    .project__copy {
+      align-self: end;
+      padding: 0 3vw 10px 2vw;
+    }
+
+    .project__title {
+      font-size: clamp(44px, 5vw, 76px);
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .project__text {
+      color: var(--color-ink-65);
+      font-family: var(--font-serif);
+      font-size: var(--fs-18);
+      line-height: 1.45;
+      max-width: 350px;
+    }
+
+    /* Art: glass */
+    .art-glass__form {
+      backdrop-filter: blur(3px);
+      background: linear-gradient(110deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 48%));
+      border: 1px solid rgb(255 255 255 / 48%);
+      box-shadow: inset -12px -10px 30px rgb(70 46 36 / 16%);
+      position: absolute;
+    }
+
+    .art-glass__form--one {
+      border-radius: 43% 43% 30% 30% / 60% 60% 25% 25%;
+      bottom: 14%;
+      height: 58%;
+      left: 18%;
+      transform: rotate(-12deg);
+      width: 38%;
+    }
+
+    .art-glass__form--two {
+      border-radius: 50% 40% 47% 45%;
+      height: 44%;
+      right: 10%;
+      top: 15%;
+      transform: rotate(18deg);
+      width: 36%;
+    }
+
+    .art-glass__bubble {
+      border: 1px solid rgb(255 255 255 / 58%);
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .art-glass__bubble--small {
+      height: 34px;
+      left: 11%;
+      top: 16%;
+      width: 34px;
+    }
+
+    .art-glass__bubble--large {
+      bottom: 9%;
+      height: 65px;
+      right: 12%;
+      width: 65px;
+    }
+
+    /* Art: crown */
+    .art-crown__ring {
+      border: 20px solid #937a56;
+      border-radius: 50%;
+      bottom: 15%;
+      box-shadow: inset 0 0 0 3px #2b1713, 0 12px 20px rgb(0 0 0 / 35%);
+      height: 190px;
+      left: calc(50% - 95px);
+      position: absolute;
+      transform: perspective(300px) rotateX(60deg);
+      width: 190px;
+    }
+
+    .art-crown__point {
+      background: linear-gradient(100deg, #6f563a, #c1a87e, #59432f);
+      bottom: 41%;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      height: 52%;
+      position: absolute;
+      transform-origin: bottom;
+      width: 72px;
+    }
+
+    .art-crown__point::after {
+      background: var(--color-blue);
+      border-radius: 50%;
+      content: "";
+      height: 18px;
+      left: calc(50% - 9px);
+      position: absolute;
+      top: 18%;
+      width: 18px;
+    }
+
+    .art-crown__point--1 { left: 13%; transform: rotate(-24deg); }
+    .art-crown__point--2 { left: 28%; transform: rotate(-12deg); }
+    .art-crown__point--3 { left: calc(50% - 36px); }
+    .art-crown__point--4 { right: 28%; transform: rotate(12deg); }
+    .art-crown__point--5 { right: 13%; transform: rotate(24deg); }
+
+    /* Art: stone */
+    .art-stone__gem {
+      background: radial-gradient(circle at 35% 25%, #d2d0b4, #76734a 45%, #36331f 78%);
+      box-shadow: 0 18px 30px rgb(29 18 14 / 32%);
+      clip-path: polygon(50% 0, 91% 23%, 100% 67%, 68% 100%, 23% 92%, 0 53%, 15% 16%);
+      height: 210px;
+      left: calc(50% - 105px);
+      position: absolute;
+      top: calc(50% - 105px);
+      width: 210px;
+    }
+
+    .art-stone__setting {
+      background: #b6a076;
+      height: 120px;
+      left: calc(50% - 4px);
+      position: absolute;
+      top: calc(50% - 60px);
+      transform-origin: center;
+      width: 8px;
+    }
+
+    .art-stone__setting--1 { transform: translateY(-126px); }
+    .art-stone__setting--2 { transform: rotate(90deg) translateY(-126px); }
+    .art-stone__setting--3 { transform: rotate(180deg) translateY(-126px); }
+    .art-stone__setting--4 { transform: rotate(270deg) translateY(-126px); }
+
+    /* ==========================================================
+       Practice (disciplines)
+       ========================================================== */
+    .practice {
+      background: var(--color-brown);
+      color: var(--color-paper);
+      padding: 140px var(--space-gutter) 120px;
+    }
+
+    .practice__list {
+      border-top: 1px solid var(--color-paper-28);
+    }
+
+    .discipline {
+      align-items: center;
+      border-bottom: 1px solid var(--color-paper-28);
+      display: grid;
+      gap: 4vw;
+      grid-template-columns: 50px 1fr 1fr 40px;
+      min-height: 230px;
+      padding: 30px 0;
+      transition: color 250ms ease, padding 250ms ease;
+    }
+
+    .discipline:hover {
+      color: var(--color-blue);
+      padding-left: 1.5vw;
+      padding-right: 1.5vw;
+    }
+
+    .discipline__index {
+      font-family: var(--font-serif);
+      font-size: 24px;
+    }
+
+    .discipline__title {
+      font-size: clamp(56px, 7vw, 96px);
+      line-height: 0.9;
+    }
+
+    .discipline__subtitle {
+      font-size: var(--fs-8);
+      letter-spacing: 0.16em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .discipline__text {
+      color: var(--color-paper-62);
+      font-family: var(--font-serif);
+      font-size: var(--fs-17);
+      line-height: 1.45;
+      max-width: 380px;
+    }
+
+    .discipline__arrow {
+      align-items: center;
+      border: 1px solid var(--color-paper-35);
+      border-radius: 50%;
+      display: flex;
+      height: 40px;
+      justify-content: center;
+      width: 40px;
+    }
+
+    /* ==========================================================
+       About
+       ========================================================== */
+    .about {
+      display: grid;
+      gap: 5vw;
+      grid-template-columns: 18% 1fr 90px;
+      padding: 150px var(--space-gutter) 130px;
+    }
+
+    .about__index {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .about__caption {
+      font-size: var(--fs-8);
+      letter-spacing: 0.15em;
+      writing-mode: vertical-rl;
+    }
+
+    .about__title {
+      font-size: clamp(52px, 7.2vw, 102px);
+      letter-spacing: -0.045em;
+      line-height: 0.9;
+    }
+
+    .about__accent {
+      color: var(--color-berry);
+      font-weight: 400;
+    }
+
+    .about__columns {
+      border-top: 1px solid var(--color-ink-30);
+      display: grid;
+      gap: 5vw;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 75px;
+      padding-top: 30px;
+    }
+
+    .about__text {
+      color: var(--color-ink-68);
+      font-family: var(--font-serif);
+      font-size: var(--fs-20);
+      line-height: 1.5;
+    }
+
+    .about__mark {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      gap: 13px;
+      justify-content: center;
+    }
+
+    /* ==========================================================
+       CV
+       ========================================================== */
+    .cv {
+      background: var(--color-blue);
+      display: grid;
+      gap: 6vw;
+      grid-template-columns: 32% 1fr;
+      padding: 100px var(--space-gutter);
+    }
+
+    .cv__title {
+      font-size: clamp(54px, 7vw, 90px);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-top: 28px;
+    }
+
+    .cv__content {
+      border-left: 1px solid var(--color-ink-32);
+      padding-left: 5vw;
+    }
+
+    .cv__list {
+      border-top: 1px solid var(--color-ink-32);
+    }
+
+    .cv-entry {
+      border-bottom: 1px solid var(--color-ink-32);
+      display: grid;
+      gap: 2vw;
+      grid-template-columns: 90px 1fr;
+      padding: 22px 0;
+    }
+
+    .cv-entry__year,
+    .cv-entry__category,
+    .cv-entry__place {
+      font-size: var(--fs-8);
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .cv-entry__title {
+      font-size: clamp(23px, 2.4vw, 34px);
+      line-height: 1;
+      margin: 7px 0 8px;
+    }
+
+    .cv-entry__place {
+      color: var(--color-ink-58);
+      line-height: 1.5;
+    }
+
+    .languages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 25px;
+      margin-top: 50px;
+    }
+
+    .languages__label {
+      flex-basis: 100%;
+      margin-bottom: 7px;
+    }
+
+    .languages__item {
+      font-family: var(--font-serif);
+      font-size: var(--fs-17);
+    }
+
+    /* ==========================================================
+       Footer / contact
+       ========================================================== */
+    .footer {
+      background: var(--color-wine);
+      color: var(--color-paper);
+      min-height: 680px;
+      padding: 90px var(--space-gutter) 45px;
+    }
+
+    .footer__kicker {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .footer__location {
+      font-size: var(--fs-8);
+      letter-spacing: 0.16em;
+    }
+
+    .footer__title {
+      font-size: clamp(68px, 10vw, 145px);
+      letter-spacing: -0.055em;
+      line-height: 0.78;
+      margin: 15vh 0 14vh;
+    }
+
+    .footer__accent {
+      color: var(--color-blue);
+      font-weight: 400;
+    }
+
+    .footer__bottom {
+      align-items: flex-end;
+      border-top: 1px solid var(--color-paper-30);
+      display: grid;
+      font-size: var(--fs-8);
+      grid-template-columns: 1fr 1fr 1fr;
+      letter-spacing: 0.18em;
+      padding-top: 30px;
+    }
+
+    .footer__link {
+      align-items: center;
+      display: flex;
+      font-size: var(--fs-12);
+      gap: 25px;
+      justify-self: center;
+    }
+
+    .footer__link--social {
+      font-size: var(--fs-8);
+      justify-self: start;
+    }
+
+    .footer__copy {
+      justify-self: end;
+    }
+
+    /* ==========================================================
+       Tablet — max-width: 1024px (hamburger navigation)
+       ========================================================== */
+    @media (max-width: 1024px) {
+      .header {
+        height: var(--header-height-compact);
+        padding: 0 var(--space-mobile-x);
+      }
+
+      .header__toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .header__toggle-bar {
+        background: currentColor;
+        display: block;
+        height: 1px;
+        width: 25px;
+      }
+
+      .header__nav {
+        align-items: center;
+        background: var(--color-ink);
+        flex-direction: column;
+        inset: 0;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        position: fixed;
+        transition: opacity 250ms ease, visibility 250ms ease;
+        visibility: hidden;
+      }
+
+      .header__nav--open {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+      }
+
+      .header__link {
+        font-family: var(--font-serif);
+        font-size: 46px;
+        letter-spacing: -0.02em;
+        text-transform: none;
+      }
+    }
+
+    /* ==========================================================
+       Mobile — max-width: 768px
+       ========================================================== */
+    @media (max-width: 768px) {
+      .hero {
+        display: block;
+        min-height: auto;
+        padding-bottom: 90px;
+      }
+
+      .hero__copy {
+        padding: 130px var(--space-mobile-x) 50px;
+      }
+
+      .hero__title {
+        font-size: clamp(64px, 21vw, 100px);
+        margin: 55px 0 50px;
+        white-space: normal;
+      }
+
+      .hero__intro {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero__visual {
+        min-height: 570px;
+      }
+
+      .hero__frame {
+        bottom: 45px;
+        left: var(--space-mobile-x);
+        right: 48px;
+        top: 0;
+      }
+
+      .hero__disc {
+        height: 180px;
+        left: auto;
+        right: -60px;
+        top: -50px;
+        width: 180px;
+      }
+
+      .hero__cue {
+        display: none;
+      }
+
+      .work,
+      .practice {
+        padding: 95px var(--space-mobile-x) 80px;
+      }
+
+      .section-heading {
+        display: block;
+        margin-bottom: 65px;
+      }
+
+      .section-heading__title {
+        margin-top: 35px;
+      }
+
+      .project {
+        grid-template-columns: 55px 1fr;
+        min-height: auto;
+        padding: 28px 0 55px;
+      }
+
+      .project__art {
+        min-height: 420px;
+      }
+
+      .project__copy {
+        grid-column: 2;
+        padding: 35px 0 0;
+      }
+
+      .project__number {
+        font-size: 30px;
+      }
+
+      .discipline {
+        gap: 14px;
+        grid-template-columns: 30px 1fr 36px;
+        min-height: 190px;
+      }
+
+      .discipline__text {
+        display: none;
+      }
+
+      .discipline__title {
+        font-size: 58px;
+      }
+
+      .about {
+        display: block;
+        padding: 95px var(--space-mobile-x) 85px;
+      }
+
+      .about__title {
+        margin-top: 40px;
+      }
+
+      .about__columns {
+        display: block;
+        margin-top: 50px;
+      }
+
+      .about__text + .about__text {
+        margin-top: 24px;
+      }
+
+      .about__caption,
+      .about__mark {
+        display: none;
+      }
+
+      .cv {
+        display: block;
+        padding: 80px var(--space-mobile-x);
+      }
+
+      .cv__content {
+        border-left: 0;
+        border-top: 1px solid var(--color-ink-32);
+        margin-top: 50px;
+        padding-left: 0;
+        padding-top: 35px;
+      }
+
+      .cv-entry {
+        grid-template-columns: 74px 1fr;
+      }
+
+      .footer {
+        min-height: 620px;
+        padding: 70px var(--space-mobile-x) 35px;
+      }
+
+      .footer__location {
+        display: none;
+      }
+
+      .footer__title {
+        font-size: clamp(64px, 19vw, 102px);
+        margin: 18vh 0 16vh;
+      }
+
+      .footer__bottom {
+        gap: 30px;
+        grid-template-columns: auto 1fr;
+      }
+
+      .footer__link {
+        justify-self: end;
+      }
+
+      .footer__link--social {
+        justify-self: start;
+      }
+
+      .footer__copy {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="site-header">
+    <a class="header__wordmark" href="#top" aria-label="Jewellery portfolio home">
+      <span>NEREA RUIZ</span>
+      <span>JEWELLERY ARTIST</span>
+    </a>
+    <nav class="header__nav" id="primary-nav" aria-label="Main navigation">
+      <a class="header__link" href="#work">Work</a>
+      <a class="header__link" href="#about">About</a>
+      <a class="header__link" href="#cv">CV</a>
+      <a class="header__link" href="#contact">Contact</a>
+    </nav>
+    <button class="header__toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+      <span class="header__toggle-bar"></span>
+      <span class="header__toggle-bar"></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__copy">
+        <p class="eyebrow">CONTEMPORARY JEWELLERY &amp; GLASS</p>
+        <h1 class="hero__title">
+          Nerea<br>
+          <em class="hero__accent">Ruiz.</em>
+        </h1>
+        <div class="hero__intro">
+          <p class="hero__lead">Jewellery artist working across metal, stone and glass through a hands-on, experimental practice.</p>
+          <a class="text-link" href="#work">
+            Explore selected work
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__frame">
+          <img class="hero__image" src="assets/jewellery-hero.png" alt="Sculptural ring beside a translucent glass vessel">
+          <span class="hero__tag">OBJECT / 001</span>
+        </div>
+        <p class="hero__note">METAL · GLASS · STONE · FIRE</p>
+        <div class="hero__disc" aria-hidden="true"></div>
+      </div>
+
+      <a class="hero__cue" href="#work" aria-label="Scroll to selected work">
+        <span class="hero__cue-label">SCROLL</span>
+        <span class="hero__cue-line"></span>
+      </a>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <p class="eyebrow">01 / SELECTED WORK</p>
+        <h2 class="section-heading__title" id="work-title">
+          Three studies in<br>
+          <em class="section-heading__accent">transformation.</em>
+        </h2>
+      </div>
+
+      <div class="work__list">
+        <article class="project project--blue" id="bufar">
+          <div class="project__meta">
+            <span class="project__number">01</span>
+            <span>Glass &amp; Jewellery</span>
+            <span>Selected work</span>
+          </div>
+          <div class="project__art" aria-hidden="true">
+            <div class="art-glass__form art-glass__form--one"></div>
+            <div class="art-glass__form art-glass__form--two"></div>
+            <div class="art-glass__bubble art-glass__bubble--small"></div>
+            <div class="art-glass__bubble art-glass__bubble--large"></div>
+          </div>
+          <div class="project__copy">
+            <h3 class="project__title">Bufar i fer ampolles</h3>
+            <p class="project__text">A material conversation between breath, volume and adornment. A study of the instant in which glass becomes form.</p>
+            <button class="circle-link" type="button" aria-label="View Bufar i fer ampolles">
+              <svg class="arrow arrow--diagonal" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="project project--wine" id="corona">
+          <div class="project__meta">
+            <span class="project__number">02</span>
+            <span>Body Object</span>
+            <span>Selected work</span>
+          </div>
+          <div class="project__art" aria-hidden="true">
+            <div class="art-crown__ring"></div>
+            <div class="art-crown__point art-crown__point--1"></div>
+            <div class="art-crown__point art-crown__point--2"></div>
+            <div class="art-crown__point art-crown__point--3"></div>
+            <div class="art-crown__point art-crown__point--4"></div>
+            <div class="art-crown__point art-crown__point--5"></div>
+          </div>
+          <div class="project__copy">
+            <h3 class="project__title">Corona</h3>
+            <p class="project__text">An exploration of authority, fragility and ritual through a contemporary wearable object.</p>
+            <button class="circle-link" type="button" aria-label="View Corona">
+              <svg class="arrow arrow--diagonal" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="project project--olive" id="engaste">
+          <div class="project__meta">
+            <span class="project__number">03</span>
+            <span>Stone Setting</span>
+            <span>Selected work</span>
+          </div>
+          <div class="project__art" aria-hidden="true">
+            <div class="art-stone__gem"></div>
+            <div class="art-stone__setting art-stone__setting--1"></div>
+            <div class="art-stone__setting art-stone__setting--2"></div>
+            <div class="art-stone__setting art-stone__setting--3"></div>
+            <div class="art-stone__setting art-stone__setting--4"></div>
+          </div>
+          <div class="project__copy">
+            <h3 class="project__title">Engaste</h3>
+            <p class="project__text">The setting is not simply a support, but an active line: tension, edge and precision become the work itself.</p>
+            <button class="circle-link" type="button" aria-label="View Engaste">
+              <svg class="arrow arrow--diagonal" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="practice" aria-labelledby="practice-title">
+      <div class="section-heading section-heading--light">
+        <p class="eyebrow">02 / PRACTICE</p>
+        <h2 class="section-heading__title" id="practice-title">
+          Between permanence<br>
+          and <em class="section-heading__accent">fragility.</em>
+        </h2>
+      </div>
+      <div class="practice__list">
+        <article class="discipline" id="joieria">
+          <span class="discipline__index">A</span>
+          <div>
+            <p class="discipline__subtitle">Objects for the body</p>
+            <h3 class="discipline__title">Jewellery</h3>
+          </div>
+          <p class="discipline__text">Small-scale architecture shaped through metal, stone and the intimate relationship between object and wearer.</p>
+          <span class="discipline__arrow">
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </article>
+        <article class="discipline" id="vidrio">
+          <span class="discipline__index">B</span>
+          <div>
+            <p class="discipline__subtitle">Breath made visible</p>
+            <h3 class="discipline__title">Glass</h3>
+          </div>
+          <p class="discipline__text">Experiments with transparency, mass and colour. Each form preserves the trace of heat, movement and time.</p>
+          <span class="discipline__arrow">
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__index">
+        <p class="eyebrow">03 / ABOUT</p>
+        <span class="about__caption">( PORTRAIT OF A PRACTICE )</span>
+      </div>
+      <div class="about__copy">
+        <h2 class="about__title" id="about-title">
+          Craft shaped by<br>
+          <em class="about__accent">curiosity.</em>
+        </h2>
+        <div class="about__columns">
+          <p class="about__text">I am a jewellery artist with a background in Artistic Jewellery, currently specialising in stone setting. I enjoy experimenting with materials and bringing different disciplines together, particularly metal and glass.</p>
+          <p class="about__text">Independent practice and time spent alongside glassmakers in Venice have shaped this path. I learn best by doing, and I am always looking for new challenges that allow my work to keep evolving.</p>
+        </div>
+      </div>
+      <div class="about__mark" aria-hidden="true">
+        <span>○</span>
+        <span>—</span>
+        <span>△</span>
+      </div>
+    </section>
+
+    <section class="cv" id="cv" aria-labelledby="cv-title">
+      <div class="cv__heading">
+        <p class="eyebrow">04 / CURRICULUM VITAE</p>
+        <h2 class="cv__title" id="cv-title">
+          Selected<br>
+          path
+        </h2>
+      </div>
+      <div class="cv__content">
+        <div class="cv__list">
+          <article class="cv-entry">
+            <span class="cv-entry__year">2026</span>
+            <div>
+              <p class="cv-entry__category">Programme</p>
+              <h3 class="cv-entry__title">Homo Faber Young Ambassadors</h3>
+              <small class="cv-entry__place">Michelangelo Foundation &amp; Fondazione Giorgio Cini · Venice</small>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <span class="cv-entry__year">2025—Now</span>
+            <div>
+              <p class="cv-entry__category">Education</p>
+              <h3 class="cv-entry__title">Intermediate Vocational Training in Stone Setting</h3>
+              <small class="cv-entry__place">EA La Industrial · Barcelona</small>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <span class="cv-entry__year">2023—2026</span>
+            <div>
+              <p class="cv-entry__category">Education</p>
+              <h3 class="cv-entry__title">Higher Technician in Artistic Jewellery</h3>
+              <small class="cv-entry__place">EA La Industrial · Barcelona</small>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <span class="cv-entry__year">Selected</span>
+            <div>
+              <p class="cv-entry__category">Practice</p>
+              <h3 class="cv-entry__title">Jewellery &amp; Stone-Setting Collaboration</h3>
+              <small class="cv-entry__place">Sofia Plana — Vidre 24/7 · Barcelona</small>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <span class="cv-entry__year">Selected</span>
+            <div>
+              <p class="cv-entry__category">Practice</p>
+              <h3 class="cv-entry__title">Glassmaking Workshop Experience</h3>
+              <small class="cv-entry__place">Fornace OMG — Venice Glass Week · Venice</small>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <span class="cv-entry__year">Selected</span>
+            <div>
+              <p class="cv-entry__category">Practice</p>
+              <h3 class="cv-entry__title">Jewellery Workshop Internship</h3>
+              <small class="cv-entry__place">Cajal · Barcelona</small>
+            </div>
+          </article>
+        </div>
+        <div class="languages">
+          <p class="eyebrow languages__label">LANGUAGES</p>
+          <span class="languages__item">Spanish · Native</span>
+          <span class="languages__item">Catalan · Native</span>
+          <span class="languages__item">English · B2/C1</span>
+          <span class="languages__item">Italian · B2/C2</span>
+          <span class="languages__item">French · B1/B2</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer__kicker">
+      <p class="eyebrow">05 / CONTACT</p>
+      <p class="footer__location">BARCELONA · AVAILABLE FOR COMMISSIONS &amp; COLLABORATIONS</p>
+    </div>
+    <h2 class="footer__title">
+      Let’s make something<br>
+      <em class="footer__accent">worth keeping.</em>
+    </h2>
+    <div class="footer__bottom">
+      <a class="footer__link footer__link--social" href="https://www.instagram.com/poreltejado" target="_blank" rel="noreferrer">@PORELTEJADO</a>
+      <a class="footer__link" href="mailto:neereea217@gmail.com">
+        NEEREEA217@GMAIL.COM
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="footer__copy">© <span id="current-year">2026</span> NEREA RUIZ</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById("site-header");
+      var nav = document.getElementById("primary-nav");
+      var toggle = header.querySelector(".header__toggle");
+
+      function setMenu(open) {
+        nav.classList.toggle("header__nav--open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+
+      toggle.addEventListener("click", function () {
+        setMenu(toggle.getAttribute("aria-expanded") !== "true");
+      });
+
+      nav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () { setMenu(false); });
+      });
+
+      function onScroll() {
+        header.classList.toggle("header--scrolled", window.scrollY > 24);
+      }
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
